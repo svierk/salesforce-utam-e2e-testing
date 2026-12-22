@@ -19,6 +19,13 @@ exports.config = {
     {
       maxInstances: 1,
       browserName: 'chrome',
+      // Pinned: from Chrome 158 on, ChromeDriver reports elements inside Salesforce's
+      // synthetic shadow DOM as stale when a script returns them. UTAM finds nearly
+      // every element that way, so all tests fail with "stale element reference".
+      // utam and wdio-utam-service 4.0.8 don't change that. WebdriverIO downloads
+      // this version and its driver. To try a newer one, raise the number and run
+      // the tests.
+      browserVersion: '157',
       // @wdio/cli v9+ auto-negotiates a WebDriver Bidi session (webSocketUrl: true)
       // unless this is set. wdio-utam-service drives raw classic WebDriver commands
       // (findElements/execute) and its shadow-DOM traversal timing assumptions were
