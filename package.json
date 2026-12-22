@@ -13,8 +13,8 @@
     "npm": "11.x.x"
   },
   "scripts": {
-    "lint": "eslint **/force-app/**/*.js",
-    "lint:sonar": "eslint -f json -o eslint-report.json **/lwc/**/*.js",
+    "lint": "eslint \"**/force-app/**/*.js\"",
+    "lint:sonar": "eslint -f json -o eslint-report.json \"**/force-app/**/*.js\"",
     "test": "npm run test:unit",
     "test:unit": "sfdx-lwc-jest --skipApiVersionCheck",
     "test:unit:watch": "sfdx-lwc-jest --watch --skipApiVersionCheck",
@@ -34,6 +34,7 @@
     "@babel/eslint-parser": "^7.29.9",
     "@babel/preset-env": "^7.29.7",
     "@babel/register": "^7.29.7",
+    "@eslint/js": "^9.39.5",
     "@lwc/eslint-plugin-lwc": "^3.5.0",
     "@prettier/plugin-xml": "^3.4.2",
     "@sa11y/jest": "^8.1.1",
@@ -62,14 +63,5 @@
     "typescript": "~7.0.2",
     "utam": "^3.3.0",
     "wdio-utam-service": "^3.3.0"
-  },
-  "lint-staged": {
-    "**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}": [
-      "prettier --write --check"
-    ],
-    "**/lwc/**/*.{css,html,js}": [
-      "eslint",
-      "sfdx-lwc-jest --skipApiVersionCheck -- --passWithNoTests"
-    ]
   }
 }
